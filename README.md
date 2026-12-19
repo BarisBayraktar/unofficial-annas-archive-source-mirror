@@ -56,7 +56,7 @@ The following announcement is reproduced here for historical context and provena
 > - `annas-archive.li` => PGP public key and `annas-archive.gl`
 > - `annas-archive.gl` => `annas-archive.pk` and `annas-archive.gd`
 >
-> The last full git tree of our source code can be found here: torrent magnet link.
+> The last full git tree of our source code can be found here: **[Torrent magnet link](magnet:?xt=urn:btih:84bfda3c4f62613f2ca2fb4865e185b91ed4fb27&dn=annas-archive-repo-2026-12-16&tr=udp%3A%2F%2Ftracker.bittor.pw%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Ft.overflow.biz%3A6969%2Fannounce&tr=udp%3A%2F%2Fd40969.acod.regrucolo.ru%3A6969%2Fannounce&tr=http%3A%2F%2Ftracker810.xyz%3A11450%2Fannounce&tr=https%3A%2F%2Ftracker.aburaya.live%3A443%2Fannounce)**
 >
 > **Please do not use the name Anna's Archive if you decide to host our code or data. Without any offical communications signed by the public key above, anyone claiming to be Anna's Archive is a fraudster.**
 >
