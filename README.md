@@ -1,214 +1,139 @@
-# Anna’s Archive
+# Anna's Archive — Unofficial Source Code Preservation Mirror
+
+> [!IMPORTANT]
+> **This is an unofficial preservation mirror.**
+>
+> This repository is not Anna's Archive, is not operated by the Anna's
+> Archive team, and is not an official continuation of the project.
+>
+> The original upstream README has been preserved unchanged as
+> [`UPSTREAM-README.md`](UPSTREAM-README.md).
+
+This repository preserves a copy of the **last full Git tree of the Anna's Archive source code**, released for preservation following the project's shutdown announcement in December 2026.
+
+The purpose of this repository is **software preservation, historical documentation, research, and study**.
+
+## Repository status
+
+**Status:** Archived / preservation mirror  
+**Affiliation:** None — independent and unofficial  
+**Development:** No active upstream development is implied  
+**Snapshot:** Final publicly distributed Git tree
+
+This repository should be treated as a historical snapshot rather than a continuation of the original service.
+
+## Original shutdown announcement
+
+The following announcement is reproduced here for historical context and provenance.
+
+> ### The end of Anna's Archive.
+>
+> Due to what appears to be an enforcement action, we are locked out of our servers. The volunteering team is fine, but without our servers or access to the data, we are unable to continue operations. This will likely be the end of Anna's Archive.
+>
+> Our data has for the most part been backed up by volunteers and a small number of companies. We will explore options to ensure its long-term preservation.
+>
+> As for donations, we are for the most part locked out of those too. The donations each month were barely enough to keep the servers running. We have a small amount of savings, which we will deploy towards long-term preservation.
+>
+> Unfortunately, we won't be able to refund any donations. If some day we are able to continue, we will do our best to honor existing memberships. We understand this is incredibly frustrating, and we are very sorry.
+>
+> For future official messages by Anna, we will leave you with her public key:
+>
+> ```text
+> -----BEGIN PGP PUBLIC KEY BLOCK-----
+>
+> xjMEAAAAABYJKwYBBAHaRw8BAQdALQ/QcjyTg8kjI3qpoudsCX+jwh5tl2ExBBm0
+> LgE9hHnNDkFubmEgQXJjaGl2aXN0wmEEExYIABMFAgAAAAAJENsxLDJ+WGBAAhsD
+> AABppwEArVPP1JLxdnnahvHiiG6CpqnGdylqBDJ4YGwYcwP7Qk4BAIVFVYmd0aQg
+> Yf6q+OhORfJN9w+ytvUQ/q3p2fSFweEL
+> =keqc
+> -----END PGP PUBLIC KEY BLOCK-----
+> ```
+>
+> **Chain of official attestations:**
+>
+> - `pilimi.org` => `annas-archive.org`
+> - `annas-archive.org` => `annas-archive.li`
+> - `annas-archive.li` => PGP public key and `annas-archive.gl`
+> - `annas-archive.gl` => `annas-archive.pk` and `annas-archive.gd`
+>
+> The last full git tree of our source code can be found here: torrent magnet link.
+>
+> **Please do not use the name Anna's Archive if you decide to host our code or data. Without any offical communications signed by the public key above, anyone claiming to be Anna's Archive is a fraudster.**
+>
+> From the bottom of our heart, thank you for the support over the years. Together we made a huge difference in preservation of humanity's legacy. With our last bits of time and money, our volunteer team is dedicated to ensuring this effort won't go to waste.
+>
+> — Anna and the team
 
-Welcome to the Code repository for Anna's Archive, the comprehensive search engine for books, papers, comics, magazines, and more. This repository contains all the code necessary to run Anna’s Archive locally or deploy it to a production environment.
+## Authenticity and official communications
 
-## Quick Start
+The PGP public key above was published by the original project for authenticating future official communications.
 
-To get Anna's Archive running locally:
+**This repository is not part of that chain of trust.**
 
-1. **System Requirements**
-  For local development you don't need a super strong computer, but a very cheap VPS isn't going to cut it either. We recommend at least 4GB of RAM and 4GB of free disk space.
+Nothing published through this repository should be interpreted as an official statement from Anna or the original Anna's Archive team.
 
-  WINDOWS AND MAC USERS: if any containers have trouble starting, first make sure to configure Docker Desktop to allocate plenty of resources. We have tested with a memory limit of 8GB and swap of 4GB. CPU limit should matter less, but if you have trouble set it as high as possible.
+Any future claim to represent the original project should be independently verified against communications cryptographically signed with the published key and, where possible, the project's published chain of attestations.
 
-  A production system needs a lot more, we recommend at least 256GB RAM and 4TB disk space, and a fast 32-core CPU. More is better, especially if you are going to run all of [data-imports/README.md](data-imports/README.md) yourself.
+## What this repository preserves
 
-2. **Initial Setup**
-  First install the main prerequisites: git and Docker. Make sure to update to the latest version of Docker!
+The intention is to preserve the **last publicly distributed full Git source tree**.
 
-  In a terminal, clone the repository and set up your environment:
-  ```bash
-  mkdir annas-archive-outer # Several data directories will get created in here.
-  cd annas-archive-outer
-  git clone https://software.annas-archive.gl/AnnaArchivist/annas-archive.git --depth=1
-  cd annas-archive
-  cp .env.dev .env
-  cp data-imports/.env-data-imports.dev data-imports/.env-data-imports
-  ```
+Where available, preservation should retain:
 
-  Be sure to edit `VALID_OTHER_DOMAINS` in your `.env` file to include any of your own production domains.
+- Git commit history
+- Original commit authorship and timestamps
+- Tags
+- Branches
+- Source files
+- Documentation
+- Configuration files
+- Original licensing information
 
-3. **Build and Start the Application**
+This repository does **not** claim to contain the original project's databases, book collections, user information, server infrastructure, or any other material that was not included in the released source tree.
 
-  Use Docker Compose to build and start the application:
-  ```bash
-  docker compose up --build
-  ```
-  Wait a few minutes for the setup to complete. It's normal to see some errors from the `web` container during the first setup. Wait for all logs to settle down.
+## Preservation policy
 
-  To verify that everything booted properly, in a new terminal window, run
-  ```bash
-  cd annas-archive-outer/annas-archive
-  docker compose ps
-  ```
+The historical source tree should remain as close as possible to the released version.
 
-  All containers should show running (you shouldn't see "restarting").
+In particular:
 
-  If `mariadb` or `mariapersist` have trouble starting, check `mariadb-conf/my.cnf` or `mariadbpersist-conf/my.cnf` and reduce any values ending with `_size`, in particular `key_buffer_size`.
+- Original commits should not be rewritten.
+- Original authorship should be preserved.
+- Historical files should not be silently modified.
+- Original license and copyright notices should remain intact.
+- Preservation-specific documentation should be clearly distinguishable from upstream material.
+- Changes made by the mirror maintainer should not be presented as changes made by the original team.
 
-  If `elasticsearch` or `elasticsearchaux` have trouble starting, make sure that you have enough disk space. They won't start if you have less than 10% disk space available (even though they won't actually use it).
+If development is ever performed using this source tree, it should occur separately from the preserved historical snapshot and must not claim to represent the original project.
 
-4. **Database Initialization**
+## Why preserve it?
 
-  In a new terminal window, initialize the database:
-  ```bash
-  cd annas-archive-outer/annas-archive
-  ./run flask cli dbreset
-  ```
+Source code is part of the historical record of software and digital culture.
 
-  To login to a test account, note the value printed at "Login to ANNTST account with secret key:".
+Even when a service disappears, preserving its source can remain valuable for:
 
-5. **Restart the Application**
+- software preservation
+- historical research
+- reproducibility
+- security research
+- studying large-scale digital preservation systems
+- understanding the technical history of online libraries and archives
+- documenting discontinued Internet infrastructure
 
-  Once the database is initialized, restart the Docker Compose process, by killing it (CTRL+C) and running again:
-  ```bash
-  docker compose up --build
-  ```
+This mirror exists so that the publicly released source tree remains available for those purposes.
 
-  Wait again for the logs to settle down.
+## Legal and licensing notice
 
-6. **Visit Anna's Archive**
+Files in this repository remain subject to their original copyright and licensing terms.
 
-   Open your browser and visit [http://localtest.me:8000](http://localtest.me:8000) to access the application.
+The existence of this mirror does not grant any additional rights beyond those provided by the applicable licenses or law.
 
-## Common Issues and Solutions
+This repository is an independent preservation effort. Its maintainer does not operate the original Anna's Archive service and does not claim affiliation with its original operators.
 
-- **ElasticSearch Permission Issues**
+---
 
-  If you encounter permission errors related to ElasticSearch data, modify the permissions of the ElasticSearch data directories:
-  ```bash
-  sudo chmod 0777 -R ../allthethings-elastic-data/ ../allthethings-elasticsearchaux-data/
-  ```
-  This command grants read, write, and execute permissions to all users for the specified directories, addressing potential startup issues with Elasticsearch.
+### Preservation note
 
-- **MariaDB Memory Consumption**
+The original project's final message ended with a commitment to ensuring that its preservation work would not disappear.
 
-  If MariaDB is consuming too much RAM, you might need to adjust its configuration. To do so, comment out the `key_buffer_size` option in `mariadb-conf/my.cnf`.
-
-- **ElasticSearch Heap Size**
-
-  Adjust the size of the ElasticSearch heap by modifying `ES_JAVA_OPTS` in `docker-compose.yml` according to your system's available memory.
-
-- **WSL2 InnoDB Preallocation Errors**
-
-  There is a known problem with WSL2 in relation to docker bind mounts. This can be resolved by using docker volumes instead of bind mounts by modifying `"../allthethings-mariapersist-data:/var/lib/mysql/"` in `docker-compose.yml` to be `"mariapersist-data:/var/lib/mysql/"` and adding `volumes: mariapersist-data:` to the same file. See [related issue](https://github.com/CTFd/CTFd/issues/2600#issuecomment-2365065037) for reference.
-
-  Note: If you do this make sure you have enough disk space where your docker volumes are stored.
-
-  There might be more errors associated with this, such as the mounting of `mariapersist-conf/my.cnf` (which is important for loading it on the correct port 3333). Feel free to send Merge Requests for any more issues you find!
-
-## Architecture Overview
-
-Anna’s Archive is built on a scalable architecture designed to support a large volume of data and users:
-
-- **Web Servers:** One or more servers handling web requests, with heavy caching (e.g., Cloudflare) to optimize performance.
-- **Database Servers:**
-  - Required for minimal operation. If you just run these two servers then some pages won't work, but the main search will work.
-    - ElasticSearch server "elasticsearch" (main search index "Downloads")
-    - MariaDB instance for read/write persistent data like user accounts, logs, comments ("mariapersist").
-  - Full mirror:
-    - ElasticSearch server "elasticsearchaux" (journal papers, digital lending, and metadata).
-    - Mostly used for database generation, but some pages won't work without it (at time of writing: /datasets, /codes, and the /db debug pages):
-      - MariaDB for read-only data with MyISAM tables ("mariadb")
-      - Static read-only files in AAC (Anna’s Archive Container) format (the "allthethings-file-data/" folder), with accompanying index tables (with byte offsets) in MariaDB.
-  - Optional:
-    - A persistent data replica ("mariapersistreplica") for backups and redundancy.
-- **Caching and Proxy Servers:** Recommended setup includes proxy servers (e.g., nginx) in front of the web servers for added control and security (DMCA notices). [Blog post](https://annas-archive.org/blog/how-to-run-a-shadow-library.html).
-
-In our setup, the web and database servers are duplicated multiple times on different servers, with the exception of "mariapersist" which is shared between all servers. The ElasticSearch main server (or both servers) can also be run separately on optimized hardware, since search speed is usually a bottleneck.
-
-## Importing Data
-
-To import all necessary data into Anna’s Archive, refer to the detailed instructions in [data-imports/README.md](data-imports/README.md).
-
-## Translations
-
-We check in .po _and_ .mo files. The process is as follows:
-```sh
-# After updating any `gettext` calls:
-pybabel extract --omit-header -F babel.cfg -o messages.pot .
-pybabel update --omit-header -i messages.pot -d allthethings/translations --no-fuzzy-matching
-
-# After changing any translations:
-pybabel compile -f -d allthethings/translations
-
-# All of the above:
-./update-translations.sh
-
-# Only for english:
-./update-translations-en.sh
-
-# To add a new translation file:
-pybabel init -i messages.pot -d allthethings/translations -l es
-```
-
-Try it out by going to `http://es.localtest.me:8000`
-
-## Production deployment
-
-Be sure to exclude a bunch of stuff, most importantly `docker-compose.override.yml` which is just for local use. E.g.:
-
-```bash
-rsync --exclude=.git --exclude=.env --exclude=.env-data-imports --exclude=.DS_Store --exclude=docker-compose.override.yml --exclude=/.pytest_cache/ --exclude=/.ruff_cache/ -av --delete ..
-```
-
-To set up mariapersistreplica, check out `mariapersistreplica-conf/README.txt`.
-
-## Scraping
-
-Scraping of new datasets is not in scope for this repo, but we nonetheless have a guide here: [SCRAPING.md](SCRAPING.md).
-
-One-time scraped datasets should ideally follow our AAC conventions. Follow this guide to provide us with files that we can easily release: [AAC.md](AAC.md).
-
-## Contributing
-
-To report bugs or suggest new ideas, please file an ["issue"](https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues).
-
-To contribute code, also file an [issue](https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues), and include your `git diff` inline (you can use \`\`\`diff to get some syntax highlighting on the diff). Merge requests are currently disabled for security purposes — if you make consistently useful contributions you might get access.
-
-For larger projects, please contact Anna first on [Reddit](https://www.reddit.com/r/Annas_Archive/).
-
-## Data analysis
-
-See [this repo](https://github.com/RArtutos/Data-science-starter-kit-Enhance/) to get started.
-
-## Testing
-
-Please run `./run check` before committing to ensure that your changes pass the automated checks. You can also run `./run check:fix` to apply some automatic fixes to common lint issues.
-
-To check that all pages are working, run `./run smoke-test`. You can also run `./run smoke-test <language-code>` to check a single language.
-
-The script will output .html files in the current directory named `<language>--<path>.html`, where path is the url-encoded pathname that errored. You can open that file to see the error.
-
-You can also do `./run check-dumps` to check that the database is still working.
-
-If you are changing any translations, you should also run `./run check-translations` to check that *all* translations work.
-
-There are also some experimental tests in `test-e2e`. You can run them inside the docker container with `./run e2e`, or outside with `uv run pytest test-e2e/`. If a test fails, add `--trace on` to the command, then run `./run cmd playwright show-trace ./test-results/path/to/trace.zip` or `uv run playwright show-trace ./test-results/path/to/trace.zip`.
-
-(If you are running the tests outside of Docker, you'll need to do `uv playwright install` first.)
-
-### Testing Viewer
-[pdf](http://localtest.me:8000/view?url=/test-files/sample.pdf)\
-[epub](http://localtest.me:8000/view?url=/test-files/sample.epub)\
-[fb2](http://localtest.me:8000/view?url=/test-files/sample.fb2)\
-[mobi](http://localtest.me:8000/view?url=/test-files/sample.mobi)\
-[djvu](http://localtest.me:8000/view?url=/test-files/sample.djvu)\
-[cbz](http://localtest.me:8000/view?url=/test-files/sample.cbz)\
-[azw3](http://localtest.me:8000/view?url=/test-files/sample.azw3)\
-[cbr](http://localtest.me:8000/view?url=/test-files/sample.cbr)\
-[zip](http://localtest.me:8000/view?url=/test-files/sample.zip)\
-[zip (txts)](http://localtest.me:8000/view?url=/test-files/sample-txt.zip)\
-[rar](http://localtest.me:8000/view?url=/test-files/sample.rar)
-#### Testing Error Handling
-[pdf.js](http://localtest.me:8000/view?url=/test-files/corrupt.pdf)\
-[foliate.js](http://localtest.me:8000/view?url=/test-files/corrupt.epub)\
-[djvu.js](http://localtest.me:8000/view?url=/test-files/corrupt.djvu)\
-[kthoom](http://localtest.me:8000/view?url=/test-files/corrupt.cbr)\
-[villain.js](http://localtest.me:8000/view?url=/test-files/corrupt.zip)
-
-
-## License
-
-Released in the public domain under the terms of [CC0](./LICENSE). By contributing you agree to license your code under the same license.
-
+This repository preserves one part of that historical record: **its final released source-code tree.**
